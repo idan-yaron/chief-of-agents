@@ -53,6 +53,22 @@ Without the executor, every session still gets:
 
 The guard covers Slack, email, calendars, Microsoft Teams, Zendesk, Intercom, GitHub, GitLab, Bitbucket, Azure DevOps, Jira, Confluence, Linear, Asana, ClickUp, monday.com, Shortcut and Notion. On other MCP servers it asks before tools that send, share, approve or assign, or that change tasks, issues, comments and messages, and before page writes on app connectors. The full list is in [plugin/README.md](plugin/README.md).
 
+## Compared with Claude Code Projects
+
+Claude Code Projects, in public beta since September 2026, also splits work between a coordinator and parallel threads. Its threads run in Anthropic's cloud by default and keep going after you close your laptop, and you steer them from claude.ai/code, the desktop app or your phone. For a goal you hand off and check on later, that is a good fit. Chief of Agents runs the same pattern of a lead and its delegates inside your own sessions, and differs in these ways:
+
+- **Your environment.** The lead and its delegates run in the terminal or the desktop app, with your MCP servers, command-line tools, local files and internal hosts. Projects is not available in the terminal CLI, VS Code or JetBrains. Its cloud threads do not load a repository's `.mcp.json` or see your local files, and reaching internal hosts takes a custom cloud environment or a thread run on your own computer.
+- **Any repository.** GitLab, Bitbucket, GitHub Enterprise Server, or a folder with no remote. Projects works with repositories on github.com that have the Claude GitHub App, plus files you upload.
+- **Every result is checked.** The lead reads each delegate's diff and runs the task's check itself before the result counts. The Projects coordinator works from what threads report back and does not see every step they take.
+- **Nothing goes out in your name without your yes.** The guard asks before pushes, pull and merge requests, messages and tracker writes, in auto mode and from subagents too. Projects threads run in auto mode when it is available, can open a pull request on their own for a concrete fix, and with auto-fix push fixes when CI fails and address review comments. Cloud threads do not apply a repository's permission rules or run its hooks.
+- **A model per task.** The lead routes each task by rule: Sonnet gathers, Opus judges. In Projects you set one model for new threads, and a task can ask for another.
+- **State you own.** The plan, the ledger and the state live as plain files in your project folder. Projects keeps its memory and files on claude.ai, and deleting the project removes them.
+- **No beta access needed.** The plugin works in any Claude Code install. Projects is rolling out gradually, and organizations with HIPAA, Zero Data Retention or customer-managed keys cannot use it.
+
+The two can also work together. A Projects thread that runs on your own computer through Remote Control uses the Claude Code setup on that machine, hooks included, so this plugin's rules and guard should apply there.
+
+The facts about Projects come from Anthropic's [Projects documentation](https://code.claude.com/docs/en/claude-projects) and [launch post](https://claude.com/blog/projects-redesigned), read on 2026-12-11.
+
 ## Install
 
 Requirements: Claude Code, and Python 3.9 or later on your PATH as `python` or `python3`.
