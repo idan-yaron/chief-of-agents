@@ -63,8 +63,6 @@ Requirements: Claude Code, and Python 3.9 or later on your PATH as `python` or `
 
 CI runs the hooks on macOS, Linux and Windows for every change, including through zsh, bash and sh.
 
-This repository is private. You need read access to it, and git on your machine signed in to GitHub: `gh auth login`, then `gh auth setup-git`, or an SSH key. Claude Code clones with those credentials and never prompts.
-
 In Claude Code (2.1.275 or later):
 
 ```
@@ -91,7 +89,7 @@ To approve a guarded action, answer the prompt. Your yes counts in that session 
 
 In `/plugin`, open Marketplaces and choose Update marketplace on `idan-yaron`. From a terminal: `claude plugin marketplace update idan-yaron`, then `claude plugin update chief-of-agents@idan-yaron`. Then run `/reload-plugins` or start a new session.
 
-Automatic updates are off for this marketplace unless you turn them on under Marketplaces in `/plugin`. The background check works only if your git credential helper answers without a prompt.
+Automatic updates are off for this marketplace unless you turn them on under Marketplaces in `/plugin`.
 
 ## Limits
 
@@ -103,7 +101,7 @@ Automatic updates are off for this marketplace unless you turn them on under Mar
 
 ## Feedback
 
-Open an issue here. Use the Rule change form for a rule that is wrong, missing or annoying, and the Guard report form when the guard asked on a read or let a write through. To change it yourself, see [CONTRIBUTING.md](CONTRIBUTING.md). Each version's changes are in [CHANGELOG.md](CHANGELOG.md).
+Open an issue here. Use the Rule change form for a rule that is wrong, missing or annoying, and the Guard report form when the guard asked on a read or let a write through. To change it yourself, see [CONTRIBUTING.md](CONTRIBUTING.md). Each version's changes are in [CHANGELOG.md](CHANGELOG.md). Report a security problem privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Repository layout
 

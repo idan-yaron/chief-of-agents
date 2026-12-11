@@ -16,6 +16,7 @@ Issues are the feedback channel. Use the Rule change form for the rules and the 
 
 4. Try it in a real session: `claude --plugin-dir plugin`.
 5. Bump `version` in `plugin/.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry. Installed copies update only when the version changes; CI fails a pull request that changes `plugin/` without it.
+6. Open a pull request against `main`. It merges, squashed, once every CI check passes.
 
 ## Limits to keep
 
