@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  self-test:
+    name: Self-tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+      - name: Guard self-test
+        run: python plugin/hooks/guard.py --self-test
+      - name: Context self-test
+        run: python plugin/hooks/context.py --self-test
+      - name: Hook commands through the shell
+        run: python tests/hook_commands.py
+
+  macos:
+    name: macOS (system Python and Homebrew Python)
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Python versions
+        run: |
+          sw_vers
+          /usr/bin/python3 --version
+          python3 --version
+          command -v python || echo "no python command"
+      - name: Self-tests on the system Python (Xcode Command Line Tools)
+        run: |
+          /usr/bin/python3 plugin/hooks/guard.py --self-test
+          /usr/bin/python3 plugin/hooks/context.py --self-test
+      - name: Hook commands through zsh, bash and sh on the system Python
+        run: /usr/bin/python3 tests/hook_commands.py /usr/bin/python3
+      - name: Hook commands on the Python first on PATH
+        run: python3 tests/hook_commands.py "$(command -v python3)"
+
+  validate:
+    name: Validate manifests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DISABLE_AUTOUPDATER: "1"
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Validate marketplace and plugin
+        run: |
+          claude plugin validate .
+          claude plugin validate plugin
+
+  version:
+    name: Version bumped with plugin changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare plugin.json version with the base branch
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE" HEAD -- plugin; then
+            echo "No change under plugin/."
+            exit 0
+          fi
+          old=$(git show "$BASE:plugin/.claude-plugin/plugin.json" | python3 -c "import json, sys; print(json.load(sys.stdin)['version'])")
+          new=$(python3 -c "import json; print(json.load(open('plugin/.claude-plugin/plugin.json'))['version'])")
+          if [ "$old" = "$new" ]; then
+            echo "::error file=plugin/.claude-plugin/plugin.json::plugin/ changed but version is still $new. Installed copies update only when the version changes."
+            exit 1
+          fi
+          echo "Version $old to $new."

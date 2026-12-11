@@ -1,0 +1,45 @@
+name: Guard report
+description: The guard asked when it should not have, or let a write through.
+labels: [guard]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - It asked on a read
+        - It let a write through
+        - It was slow or failed
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: The tool call
+      description: Tool name (Bash, PowerShell or mcp__server__tool) and the command or input. Remove tokens, keys and private data first.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From /plugin, or plugin/.claude-plugin/plugin.json.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true

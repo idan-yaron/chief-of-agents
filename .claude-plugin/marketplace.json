@@ -1,0 +1,14 @@
+{
+  "name": "idan-yaron",
+  "owner": {
+    "name": "Idan Yaron"
+  },
+  "description": "Idan Yaron's Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "chief-of-agents",
+      "source": "./plugin",
+      "description": "Run Claude Code as a team of agents: a lead session that plans, delegates and verifies, short orchestration rules in every session, and a guard so no agent pushes or posts in your name without your yes."
+    }
+  ]
+}

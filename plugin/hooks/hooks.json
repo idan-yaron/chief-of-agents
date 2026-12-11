@@ -1,0 +1,29 @@
+{
+  "description": "Loads the orchestration rules at session start and after a compaction, and asks before actions that leave the machine in your name.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/context.py\" orchestration.md || python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/context.py\" orchestration.md || echo \"The chief-of-agents plugin could not load its rules and its guard is off (Python 3 missing, or the hook failed). Tell the user at the start of your first reply.\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(?:Bash|PowerShell)$|^mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.py\" || python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

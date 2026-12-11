@@ -1,0 +1,32 @@
+name: Rule change
+description: A rule that is wrong, missing or annoying.
+labels: [rule]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Orchestration rules (rules/orchestration.md)
+        - Executor skill (skills/executor/SKILL.md)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current line
+      description: Paste it as it is, or leave empty for a new rule.
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Line you would add or change it to
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: The case that showed it
+      description: What you asked, what Claude did, and what you expected.
+    validations:
+      required: true

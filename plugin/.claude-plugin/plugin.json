@@ -1,0 +1,10 @@
+{
+  "name": "chief-of-agents",
+  "displayName": "Chief of Agents",
+  "version": "0.6.0",
+  "description": "Run Claude Code as a team of agents. The executor skill makes one session the lead: it plans, routes and briefs delegates, verifies every result, and keeps state in files so long work survives compactions. Short orchestration rules load into every session, and a guard asks before pushes, PRs, MRs, messages and tracker writes in your name, from subagents too.",
+  "author": {
+    "name": "Idan Yaron"
+  },
+  "keywords": ["agents", "orchestration", "subagents", "executor", "guardrails", "long-running-sessions"]
+}
