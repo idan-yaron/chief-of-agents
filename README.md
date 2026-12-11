@@ -110,3 +110,7 @@ Open an issue here. Use the Rule change form for a rule that is wrong, missing o
 | [`plugin/`](plugin) | The plugin: rules, hooks and the executor skill |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Makes this repository the `idan-yaron` plugin marketplace |
 | [`.github/`](.github) | CI, issue forms and the pull request template |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
